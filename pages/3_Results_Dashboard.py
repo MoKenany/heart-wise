@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 from utils.prediction import FEATURE_NAMES
-from utils.ui import configure_page, render_sidebar
+from utils.ui import configure_page, render_dataframe, render_sidebar
 from utils.visualizations import plot_numerical_bars, plot_categorical_summary
 
 configure_page("Results Dashboard")
@@ -42,7 +42,7 @@ else:
 
     st.subheader("Assessment Summary")
     summary = pd.DataFrame([{name: form_data.get(name) for name in FEATURE_NAMES}])
-    st.dataframe(summary, use_container_width=True, hide_index=True)
+    render_dataframe(summary)
 
     st.markdown("---")
     st.subheader("Submitted Value Visualizations")

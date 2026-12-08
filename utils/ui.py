@@ -1,4 +1,5 @@
 from pathlib import Path
+import pandas as pd
 import streamlit as st
 
 PROJECT_DIR = Path(__file__).parent.parent
@@ -65,3 +66,20 @@ def render_sidebar():
             ):
                 st.session_state.heartwise_dark_mode = not is_dark
                 st.rerun()
+
+
+def render_dataframe(dataframe: pd.DataFrame):
+    if not st.session_state.get("heartwise_dark_mode", False):
+        st.table(dataframe)
+        return
+
+    table_html = dataframe.to_html(
+        index=False,
+        border=0,
+        classes="heartwise-data-table",
+        escape=True,
+    )
+    st.markdown(
+        f'<div class="heartwise-table-container">{table_html}</div>',
+        unsafe_allow_html=True,
+    )

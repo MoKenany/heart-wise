@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
+from utils.ui import render_dataframe
 
 def plot_numerical_bars(form_data):
     dark_mode = st.session_state.get("heartwise_dark_mode", False)
@@ -42,4 +43,4 @@ def plot_categorical_summary(form_data):
         form_data["ST_Slope"],
     ]
     summary = pd.DataFrame({"Parameter": labels, "Submitted value": values})
-    st.dataframe(summary, use_container_width=True, hide_index=True)
+    render_dataframe(summary)
