@@ -40,18 +40,45 @@ html, body, [class*="css"], .stApp, [data-testid="stMarkdownContainer"] {
     margin-bottom: 0.15rem;
 }
 
-[data-testid="stSidebar"] [data-testid="stPageLink"] a {
+[data-testid="stSidebar"] div[data-testid="stVerticalBlock"]:has(> .st-key-sidebar-footer) {
+    display: flex;
+    min-height: calc(100vh - 3rem);
+    flex-direction: column;
+}
+
+.st-key-sidebar-footer {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    padding-top: 1rem;
+    background: var(--surface);
+}
+
+[data-testid="stSidebar"] div[class*="st-key-sidebar-nav-"] button {
     min-height: 48px;
     border: 1px solid transparent;
     border-radius: 11px;
+    background: transparent;
     color: #557087;
     font-weight: 600;
+    text-align: left;
+    box-shadow: none;
 }
 
-[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {
+[data-testid="stSidebar"] div[class*="st-key-sidebar-nav-"] button:hover {
     border-color: #DCE9EC;
     background: #F4F9FA;
     color: var(--navy);
+}
+
+[data-testid="stSidebar"] div[class*="st-key-sidebar-nav-"] button[kind="primary"] {
+    border-color: #DCE9EC;
+    background: #F0F6F8;
+    color: var(--navy);
+}
+
+[data-testid="stSidebar"] div[class*="st-key-sidebar-nav-"] button svg {
+    color: var(--teal-dark);
 }
 
 h1, h2, h3, h4 {

@@ -1,0 +1,199 @@
+:root {
+    color-scheme: dark;
+    --navy: #E5EEF7;
+    --teal: #4DD8C5;
+    --teal-dark: #40C7B4;
+    --background: #0B1220;
+    --surface: #131F2E;
+    --text: #E5EDF5;
+    --muted: #A8B6C5;
+    --border: #2A3A4B;
+}
+
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background: var(--background);
+    color: var(--text);
+}
+
+[data-testid="stSidebar"] {
+    background: #101A28;
+    border-color: var(--border);
+}
+
+[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"],
+.stMarkdown,
+[data-testid="stMarkdownContainer"],
+[data-testid="stWidgetLabel"] p,
+[data-testid="stCaption"],
+label,
+small {
+    color: var(--text);
+}
+
+h1, h2, h3, h4,
+.tip-title strong,
+.review-item span {
+    color: var(--navy);
+}
+
+.card,
+.process-card,
+.profile-card,
+.guide-card,
+.content-card,
+.result-card,
+.page-header,
+div[data-testid="stForm"],
+.review-item {
+    border-color: var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .2);
+}
+
+[data-testid="stSidebar"] div[class*="st-key-sidebar-nav-"] button {
+    border-color: transparent;
+    background: transparent;
+    color: var(--text);
+}
+
+[data-testid="stSidebar"] div[class*="st-key-sidebar-nav-"] button:hover,
+[data-testid="stSidebar"] div[class*="st-key-sidebar-nav-"] button[kind="primary"] {
+    border-color: var(--border);
+    background: #1B2A3A;
+    color: var(--text);
+}
+
+.stApp button:not([kind="primary"]) {
+    border-color: #3A4C5F;
+    background-color: #1A2939;
+    color: var(--text);
+}
+
+.stApp button[kind="primary"],
+.stApp [data-testid="stBaseButton-primary"] {
+    border-color: var(--teal-dark);
+    background-color: var(--teal-dark);
+    color: #071A1A;
+}
+
+.stApp button:not([kind="primary"]):hover {
+    border-color: var(--teal);
+    background-color: #203548;
+    color: var(--teal);
+}
+
+.stApp button[kind="primary"]:hover,
+.stApp [data-testid="stBaseButton-primary"]:hover {
+    background-color: var(--teal);
+    color: #071A1A;
+}
+
+.stApp button svg,
+.stApp button [data-testid="stIconMaterial"],
+[data-testid="stSidebar"] [data-testid="stIconMaterial"] {
+    color: var(--teal);
+    fill: currentColor;
+}
+
+[data-testid="stSidebar"] div[class*="st-key-sidebar-nav-"] button svg,
+[data-testid="stSidebar"] div[class*="st-key-sidebar-nav-"] button [data-testid="stIconMaterial"] {
+    color: var(--teal);
+}
+
+.stApp button[kind="primary"] svg,
+.stApp button[kind="primary"] [data-testid="stIconMaterial"],
+.stApp [data-testid="stBaseButton-primary"] svg {
+    color: #071A1A;
+}
+
+.st-key-sidebar-footer {
+    background: #101A28;
+}
+
+input,
+textarea,
+[data-baseweb="select"] > div,
+[data-baseweb="input"] > div,
+[data-baseweb="popover"] [role="listbox"],
+[data-baseweb="menu"] {
+    border-color: #3A4C5F;
+    background-color: #172536;
+    color: var(--text);
+}
+
+[data-baseweb="select"] *,
+[data-baseweb="popover"] *,
+[data-baseweb="menu"] * {
+    color: var(--text);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #A8B6C5;
+}
+
+.page-header p,
+.hero-lead,
+.process-card p,
+.profile-card p,
+.tip-text,
+.guide-grid-card p,
+.guide-grid-card li,
+.review-item strong {
+    color: var(--muted);
+}
+
+.hero-layout {
+    border-color: var(--border);
+    background:
+        radial-gradient(circle at 88% 12%, rgba(77, 216, 197, .12), transparent 22%),
+        linear-gradient(135deg, #131F2E 0%, #142331 58%, #153331 100%);
+}
+
+.eyebrow,
+.floating-chip {
+    border-color: var(--border);
+    background: #1A2939;
+    color: var(--text);
+}
+
+.privacy-note > span,
+.chip-icon,
+.process-icon,
+.profile-icon,
+.tip-title > span {
+    background: #193A3A;
+    color: var(--teal);
+}
+
+.progress-track,
+.guide-image {
+    background: #263648;
+}
+
+.medical-visual img {
+    border-color: #253648;
+}
+
+.result-warning {
+    border-left-color: #F07878;
+}
+
+[data-testid="stAlert"] {
+    border-color: var(--border);
+    background: #172536;
+    color: var(--text);
+}
+
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+[data-testid="stPlotlyChart"] {
+    border-color: var(--border);
+}
+
+hr {
+    border-color: var(--border);
+}

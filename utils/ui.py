@@ -12,12 +12,24 @@ def configure_page(title: str):
         layout="wide",
         initial_sidebar_state="expanded",
     )
+    st.session_state.heartwise_active_page = title
+    if "heartwise_dark_mode" not in st.session_state:
+        st.session_state.heartwise_dark_mode = False
+
     css_path = PROJECT_DIR / "assets" / "styles.css"
     if css_path.exists():
         st.markdown(f"<style>{css_path.read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
+    if st.session_state.heartwise_dark_mode:
+        dark_css_path = PROJECT_DIR / "assets" / "dark-theme.css"
+        if dark_css_path.exists():
+            st.markdown(
+                f"<style>{dark_css_path.read_text(encoding='utf-8')}</style>",
+                unsafe_allow_html=True,
+            )
 
 
 def render_sidebar():
+    active_page = st.session_state.get("heartwise_active_page", "Home")
     with st.sidebar:
         logo = ASSETS_DIR / "logo.svg"
         if logo.exists():
@@ -26,8 +38,30 @@ def render_sidebar():
         st.caption("Understand Your Heart Health.")
         st.markdown("---")
 
-    st.sidebar.page_link("pages/1_Home.py", label="Home", icon=":material/home:")
-    st.sidebar.page_link("pages/2_Health_Assessment.py", label="Health Assessment", icon=":material/monitor_heart:")
-    st.sidebar.page_link("pages/3_Results_Dashboard.py", label="Results Dashboard", icon=":material/analytics:")
-    st.sidebar.page_link("pages/4_Heart_Health_Guide.py", label="Heart Health Guide", icon=":material/lightbulb:")
-    st.sidebar.page_link("pages/5_About.py", label="About", icon=":material/info:")
+        pages = (
+            ("Home", "pages/1_Home.py", ":material/home:"),
+            ("Health Assessment", "pages/2_Health_Assessment.py", ":material/monitor_heart:"),
+            ("Results Dashboard", "pages/3_Results_Dashboard.py", ":material/analytics:"),
+            ("Heart Health Guide", "pages/4_Heart_Health_Guide.py", ":material/lightbulb:"),
+            ("About", "pages/5_About.py", ":material/info:"),
+        )
+        for label, page_path, icon in pages:
+            if st.button(
+                label,
+                icon=icon,
+                type="primary" if label == active_page else "secondary",
+                use_container_width=True,
+                key=f"sidebar-nav-{label.lower().replace(' ', '-')}",
+            ):
+                st.switch_page(page_path)
+
+        with st.container(key="sidebar-footer"):
+            is_dark = st.session_state.heartwise_dark_mode
+            if st.button(
+                "Switch to light mode" if is_dark else "Switch to dark mode",
+                icon=":material/light_mode:" if is_dark else ":material/dark_mode:",
+                use_container_width=True,
+                key="heartwise_theme_toggle",
+            ):
+                st.session_state.heartwise_dark_mode = not is_dark
+                st.rerun()

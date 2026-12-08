@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 def plot_numerical_bars(form_data):
+    dark_mode = st.session_state.get("heartwise_dark_mode", False)
     labels = ["Age (years)", "Resting BP (mm Hg)", "Cholesterol (mg/dl)", "Max HR (bpm)"]
     values = [
         float(form_data["Age"]),
@@ -20,7 +21,10 @@ def plot_numerical_bars(form_data):
     ))
     fig.update_layout(
         title="Key Submitted Measurements",
-        template="plotly_white",
+        template="plotly_dark" if dark_mode else "plotly_white",
+        paper_bgcolor="rgba(0,0,0,0)" if dark_mode else "white",
+        plot_bgcolor="rgba(0,0,0,0)" if dark_mode else "white",
+        font_color="#E5EDF5" if dark_mode else "#263746",
         height=390,
         margin=dict(l=40, r=20, t=70, b=80),
         yaxis=dict(title="Submitted value"),
