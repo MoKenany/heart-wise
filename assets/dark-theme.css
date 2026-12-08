@@ -28,6 +28,14 @@
     color: var(--text);
 }
 
+header[data-testid="stHeader"] {
+    background: var(--background) !important;
+}
+
+[data-testid="stToolbar"] {
+    background: transparent !important;
+}
+
 [data-testid="stSidebar"] {
     background: #101A28;
     border-color: var(--border);
